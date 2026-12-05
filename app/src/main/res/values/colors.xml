@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_theme_primary">#FF00506E</color>
+    <color name="md_theme_on_primary">#FFFFFFFF</color>
+    <color name="md_theme_primary_container">#FF23759B</color>
+    <color name="md_theme_on_primary_container">#FFFFFFFF</color>
+    <color name="md_theme_secondary">#FF486271</color>
+    <color name="md_theme_on_secondary">#FFFFFFFF</color>
+    <color name="md_theme_secondary_container">#FFCFEAFD</color>
+    <color name="md_theme_on_secondary_container">#FF344D5C</color>
+    <color name="md_theme_tertiary">#FF613A73</color>
+    <color name="md_theme_on_tertiary">#FFFFFFFF</color>
+    <color name="md_theme_tertiary_container">#FF885E9A</color>
+    <color name="md_theme_on_tertiary_container">#FFFFFFFF</color>
+    <color name="md_theme_error">#FFBA1A1A</color>
+    <color name="md_theme_on_error">#FFFFFFFF</color>
+    <color name="md_theme_error_container">#FFFFDAD6</color>
+    <color name="md_theme_on_error_container">#FF410002</color>
+    <color name="md_theme_background">#FFF7F9FD</color>
+    <color name="md_theme_on_background">#FF191C1F</color>
+    <color name="md_theme_surface">#FFF7F9FD</color>
+    <color name="md_theme_on_surface">#FF191C1F</color>
+    <color name="md_theme_surface_variant">#FFDBE4EB</color>
+    <color name="md_theme_on_surface_variant">#FF40484E</color>
+    <color name="md_theme_outline">#FF70787E</color>
+    <color name="md_theme_outline_variant">#FFBFC8CF</color>
+    <color name="md_theme_inverse_surface">#FF2D3133</color>
+    <color name="md_theme_inverse_on_surface">#FFEFF1F4</color>
+    <color name="md_theme_inverse_primary">#FF87CFF9</color>
+    <color name="md_theme_surface_container_lowest">#FFFFFFFF</color>
+    <color name="md_theme_surface_container_low">#FFF2F4F7</color>
+    <color name="md_theme_surface_container">#FFECEEF1</color>
+    <color name="md_theme_surface_container_high">#FFE6E8EC</color>
+    <color name="md_theme_surface_container_highest">#FFE0E3E6</color>
+
+    <!-- 漲紅、跌綠 -->
+    <color name="stock_up">#FFD32F2F</color>
+    <color name="stock_down">#FF2E7D32</color>
+    <color name="stock_flat">#FF70787E</color>
+</resources>

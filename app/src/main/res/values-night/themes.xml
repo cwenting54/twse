@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式專屬調整放這裡；顏色本身已由 values-night/colors.xml 切換 -->
+    <style name="Theme.TWSE" parent="Base.Theme.TWSE" />
+</resources>
