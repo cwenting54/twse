@@ -57,6 +57,14 @@
     <string name="detail_not_found_title">找不到 %1$s 的資料</string>
     <string name="detail_not_found_message">這檔股票可能已不在最新的資料中</string>
 
+    <!-- 外觀主題 -->
+    <string name="theme_title">外觀主題</string>
+    <string name="theme_system">跟隨系統</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_confirm">確定</string>
+
     <!-- 錯誤狀態 -->
     <string name="error_network_title">無法取得行情資料</string>
     <string name="error_network_message">請確認網路連線後再試一次</string>

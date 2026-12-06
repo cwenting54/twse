@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.wen.twse.ui.list.StockListViewModel
 import com.wen.twse.ui.theme.TwseComposeTheme
@@ -38,6 +40,14 @@ class SortBottomSheet : BottomSheetDialogFragment() {
                 }
             }
         }
+
+    override fun onStart() {
+        super.onStart()
+        (dialog as? BottomSheetDialog)?.behavior?.apply {
+            skipCollapsed = true
+            state = BottomSheetBehavior.STATE_EXPANDED
+        }
+    }
 
     companion object {
         const val TAG = "SortBottomSheet"

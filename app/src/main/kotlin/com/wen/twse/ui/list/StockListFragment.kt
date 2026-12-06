@@ -26,6 +26,7 @@ import com.wen.twse.ui.common.toErrorContent
 import com.wen.twse.ui.detail.StockDetailViewModel
 import com.wen.twse.ui.list.sort.SortBottomSheet
 import com.wen.twse.ui.list.sort.SortOption
+import com.wen.twse.ui.settings.ThemeModeDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -104,6 +105,10 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
                     openSearch()
                     true
                 }
+                R.id.action_theme -> {
+                    showThemeDialog()
+                    true
+                }
                 else -> false
             }
         }
@@ -161,6 +166,12 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
     private fun showSortSheet() {
         if (childFragmentManager.findFragmentByTag(SortBottomSheet.TAG) == null) {
             SortBottomSheet().show(childFragmentManager, SortBottomSheet.TAG)
+        }
+    }
+
+    private fun showThemeDialog() {
+        if (childFragmentManager.findFragmentByTag(ThemeModeDialog.TAG) == null) {
+            ThemeModeDialog().show(childFragmentManager, ThemeModeDialog.TAG)
         }
     }
 
