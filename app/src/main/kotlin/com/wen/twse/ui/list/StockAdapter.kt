@@ -1,0 +1,54 @@
+package com.wen.twse.ui.list
+
+import android.content.res.ColorStateList
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.wen.twse.R
+import com.wen.twse.databinding.ItemStockBinding
+
+class StockAdapter : ListAdapter<StockItem, StockAdapter.StockViewHolder>(StockDiffCallback) {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StockViewHolder {
+        val binding = ItemStockBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return StockViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: StockViewHolder, position: Int) {
+        holder.bind(getItem(position))
+    }
+
+    class StockViewHolder(private val binding: ItemStockBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        private val context = binding.root.context
+
+        fun bind(item: StockItem) {
+            binding.nameText.text = item.name
+            binding.codeText.text = item.code
+            binding.tradeValueText.text = context.getString(R.string.stock_trade_value, item.tradeValue)
+            binding.closingPriceText.text = item.closingPrice
+            binding.changeText.text = item.change
+            bindChangeChip(item.changeTrend)
+        }
+
+        private fun bindChangeChip(trend: PriceTrend) {
+            val (container, content) =
+                when (trend) {
+                    PriceTrend.UP -> R.color.stock_up_container to R.color.stock_on_up_container
+                    PriceTrend.DOWN -> R.color.stock_down_container to R.color.stock_on_down_container
+                    PriceTrend.FLAT,
+                    PriceTrend.NONE -> R.color.md_theme_surface_container_high to R.color.md_theme_on_surface_variant
+                }
+            binding.changeText.backgroundTintList = ColorStateList.valueOf(context.getColor(container))
+            binding.changeText.setTextColor(context.getColor(content))
+        }
+    }
+
+    private object StockDiffCallback : DiffUtil.ItemCallback<StockItem>() {
+        override fun areItemsTheSame(oldItem: StockItem, newItem: StockItem) = oldItem.code == newItem.code
+
+        override fun areContentsTheSame(oldItem: StockItem, newItem: StockItem) = oldItem == newItem
+    }
+}

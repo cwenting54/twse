@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 深色色票：與 values/colors.xml 同名 key 覆寫 -->
 <resources>
     <color name="md_theme_primary">#FF87CFF9</color>
     <color name="md_theme_on_primary">#FF00344A</color>
@@ -38,4 +37,9 @@
     <color name="stock_up">#FFFF6B6B</color>
     <color name="stock_down">#FF5FD068</color>
     <color name="stock_flat">#FF899298</color>
+
+    <color name="stock_up_container">#FF4A1C1C</color>
+    <color name="stock_on_up_container">#FFFFB4AB</color>
+    <color name="stock_down_container">#FF173A1C</color>
+    <color name="stock_on_down_container">#FF9EDBA3</color>
 </resources>

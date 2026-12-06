@@ -37,4 +37,9 @@
     <color name="stock_up">#FFD32F2F</color>
     <color name="stock_down">#FF2E7D32</color>
     <color name="stock_flat">#FF70787E</color>
+
+    <color name="stock_up_container">#FFFBE9E9</color>
+    <color name="stock_on_up_container">#FFB71C1C</color>
+    <color name="stock_down_container">#FFE6F2E7</color>
+    <color name="stock_on_down_container">#FF1B5E20</color>
 </resources>

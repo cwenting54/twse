@@ -18,6 +18,6 @@ class MainActivityTest {
   @Test
   fun launch_showsToolbarAndContent() {
     onView(withId(R.id.toolbar)).check(matches(isDisplayed()))
-    onView(withId(R.id.placeholderText)).check(matches(isDisplayed()))
+    onView(withId(R.id.content)).check(matches(isDisplayed()))
   }
 }

@@ -1,4 +1,28 @@
 <resources>
     <string name="app_name">TWSE</string>
-    <string name="main_placeholder">Hello world!</string>
+
+    <!-- 股票列表 -->
+    <string name="stock_list_title">台股行情</string>
+    <string name="stock_trade_date">資料日期 %1$s</string>
+    <string name="stock_count">共 %1$,d 檔</string>
+    <string name="stock_sort_trade_value_desc">依成交金額 ↓</string>
+    <string name="stock_trade_value">成交金額 %1$s</string>
+
+    <!-- 搜尋 -->
+    <string name="search_no_result_title">找不到「%1$s」</string>
+    <string name="search_no_result_message">可用股票代號或名稱搜尋，例如 2330、台積電</string>
+
+    <!-- 錯誤狀態 -->
+    <string name="error_network_title">無法取得行情資料</string>
+    <string name="error_network_message">請確認網路連線後再試一次</string>
+    <string name="error_timeout_title">連線逾時</string>
+    <string name="error_timeout_message">證交所回應較慢，請稍後再試一次</string>
+    <string name="error_server_title">證交所服務暫時無法使用</string>
+    <string name="error_server_message">請稍後再試一次</string>
+    <string name="error_parse_title">資料格式異常</string>
+    <string name="error_parse_message">證交所資料暫時無法解析，請稍後再試一次</string>
+    <string name="error_unknown_title">發生未預期的錯誤</string>
+    <string name="error_unknown_message">請稍後再試一次</string>
+    <string name="refresh_failed">更新失敗：%1$s</string>
+    <string name="retry">重試</string>
 </resources>
