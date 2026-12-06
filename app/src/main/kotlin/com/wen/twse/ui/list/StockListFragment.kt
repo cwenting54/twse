@@ -44,6 +44,8 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
     private var scrollToTopOnUpdate = false
     private var lastSort: SortOption? = null
 
+    private var lastQuery = ""
+
     /** 進詳情頁再返回時，記住搜尋列是否開啟 */
     private var isSearchOpen = false
 
@@ -54,6 +56,7 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         isSearchOpen = savedInstanceState?.getBoolean(KEY_SEARCH_OPEN) == true
+        lastQuery = savedInstanceState?.getString(KEY_LAST_QUERY).orEmpty()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -70,7 +73,6 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
         if (isSearchOpen) {
             showSearchBar(true)
         }
-
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect(::render)
@@ -81,6 +83,7 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_SEARCH_OPEN, isSearchOpen)
+        outState.putString(KEY_LAST_QUERY, lastQuery)
     }
 
     override fun onDestroyView() {
@@ -115,9 +118,12 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
         binding.searchBackButton.setOnClickListener { closeSearch() }
         binding.searchClearButton.setOnClickListener { binding.searchInput.text = null }
         binding.searchInput.doAfterTextChanged { text ->
-            binding.searchClearButton.isVisible = !text.isNullOrEmpty()
+            val query = text?.toString().orEmpty()
+            binding.searchClearButton.isVisible = query.isNotEmpty()
+            if (query == lastQuery) return@doAfterTextChanged
+            lastQuery = query
             scrollToTopOnUpdate = true
-            viewModel.onQueryChange(text?.toString().orEmpty())
+            viewModel.onQueryChange(query)
         }
         binding.searchInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
@@ -249,5 +255,6 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
 
     private companion object {
         const val KEY_SEARCH_OPEN = "search_open"
+        const val KEY_LAST_QUERY = "last_query"
     }
 }
