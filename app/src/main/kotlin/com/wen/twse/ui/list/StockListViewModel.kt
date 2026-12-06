@@ -9,16 +9,22 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @HiltViewModel
 class StockListViewModel @Inject constructor(private val repository: StockRepository) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
-    val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
+    private val loadState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
+    private val query = MutableStateFlow("")
+
+    val uiState: StateFlow<StockListUiState> =
+        combine(loadState, query, ::applyQuery)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StockListUiState.Loading)
 
     private var loadJob: Job? = null
 
@@ -29,11 +35,11 @@ class StockListViewModel @Inject constructor(private val repository: StockReposi
     fun refresh() {
         if (loadJob?.isActive == true) return
 
-        val previous = _uiState.value as? StockListUiState.Content
-        _uiState.value = previous?.copy(isRefreshing = true, refreshError = null) ?: StockListUiState.Loading
+        val previous = loadState.value as? StockListUiState.Content
+        loadState.value = previous?.copy(isRefreshing = true, refreshError = null) ?: StockListUiState.Loading
 
         loadJob = viewModelScope.launch {
-            _uiState.value =
+            loadState.value =
                 try {
                     val snapshot = repository.getMarketSnapshot()
                     StockListUiState.Content(
@@ -49,9 +55,22 @@ class StockListViewModel @Inject constructor(private val repository: StockReposi
         }
     }
 
+    fun onQueryChange(text: String) {
+        query.value = text.trim()
+    }
+
     fun onRefreshErrorShown() {
-        _uiState.update { state ->
+        loadState.update { state ->
             if (state is StockListUiState.Content) state.copy(refreshError = null) else state
         }
     }
+
+    private fun applyQuery(state: StockListUiState, query: String): StockListUiState {
+        if (state !is StockListUiState.Content || query.isEmpty()) return state
+        val matched = state.items.filter { it.matches(query) }
+        return if (matched.isEmpty()) StockListUiState.NoResult(query) else state.copy(items = matched)
+    }
 }
+
+private fun StockItem.matches(query: String): Boolean =
+    code.startsWith(query, ignoreCase = true) || name.contains(query, ignoreCase = true)

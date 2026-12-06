@@ -2,8 +2,13 @@ package com.wen.twse.ui.list
 
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -29,19 +34,36 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
 
     private val adapter = StockAdapter()
 
+    /** 搜尋文字改變後，列表更新完成時捲回最上方。 */
+    private var scrollToTopOnUpdate = false
+
+    private val closeSearchOnBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = closeSearch()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentStockListBinding.bind(view)
 
         setupList()
+        setupSearch()
         binding.swipeRefresh.setOnRefreshListener { viewModel.refresh() }
         binding.retryButton.setOnClickListener { viewModel.refresh() }
+
+        if (savedInstanceState?.getBoolean(KEY_SEARCH_OPEN) == true) {
+            showSearchBar(true)
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect(::render)
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        _binding?.let { outState.putBoolean(KEY_SEARCH_OPEN, it.searchBar.isVisible) }
     }
 
     override fun onDestroyView() {
@@ -57,9 +79,68 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
         binding.stockList.addItemDecoration(divider)
     }
 
+    private fun setupSearch() {
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, closeSearchOnBack)
+
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_search -> {
+                    openSearch()
+                    true
+                }
+                else -> false
+            }
+        }
+        binding.searchBackButton.setOnClickListener { closeSearch() }
+        binding.searchClearButton.setOnClickListener { binding.searchInput.text = null }
+        binding.searchInput.doAfterTextChanged { text ->
+            binding.searchClearButton.isVisible = !text.isNullOrEmpty()
+            scrollToTopOnUpdate = true
+            viewModel.onQueryChange(text?.toString().orEmpty())
+        }
+        binding.searchInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                hideKeyboard()
+                true
+            } else {
+                false
+            }
+        }
+    }
+
+    private fun openSearch() {
+        showSearchBar(true)
+        binding.searchInput.requestFocus()
+        WindowCompat.getInsetsController(requireActivity().window, binding.searchInput)
+            .show(WindowInsetsCompat.Type.ime())
+    }
+
+    private fun closeSearch() {
+        hideKeyboard()
+        binding.searchInput.text = null
+        showSearchBar(false)
+    }
+
+    private fun showSearchBar(show: Boolean) {
+        binding.toolbar.isVisible = !show
+        binding.searchBar.isVisible = show
+        closeSearchOnBack.isEnabled = show
+    }
+
+    private fun hideKeyboard() {
+        binding.searchInput.clearFocus()
+        WindowCompat.getInsetsController(requireActivity().window, binding.searchInput)
+            .hide(WindowInsetsCompat.Type.ime())
+    }
+
     private fun render(state: StockListUiState) {
         val content = state as? StockListUiState.Content
-        adapter.submitList(content?.items.orEmpty())
+        adapter.submitList(content?.items.orEmpty()) {
+            if (scrollToTopOnUpdate) {
+                scrollToTopOnUpdate = false
+                _binding?.stockList?.scrollToPosition(0)
+            }
+        }
 
         binding.toolbar.subtitle = content?.tradeDate?.let { getString(R.string.stock_trade_date, it) }
         binding.summaryBar.isVisible = content != null
@@ -106,5 +187,9 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
             .setAction(R.string.retry) { viewModel.refresh() }
             .show()
         viewModel.onRefreshErrorShown()
+    }
+
+    private companion object {
+        const val KEY_SEARCH_OPEN = "search_open"
     }
 }
