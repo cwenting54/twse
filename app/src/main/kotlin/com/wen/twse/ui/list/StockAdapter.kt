@@ -9,7 +9,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.wen.twse.R
 import com.wen.twse.databinding.ItemStockBinding
 
-class StockAdapter : ListAdapter<StockItem, StockAdapter.StockViewHolder>(StockDiffCallback) {
+class StockAdapter(
+    private val onItemClick: (StockItem) -> Unit,
+) : ListAdapter<StockItem, StockAdapter.StockViewHolder>(StockDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StockViewHolder {
         val binding = ItemStockBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -20,9 +22,16 @@ class StockAdapter : ListAdapter<StockItem, StockAdapter.StockViewHolder>(StockD
         holder.bind(getItem(position))
     }
 
-    class StockViewHolder(private val binding: ItemStockBinding) : RecyclerView.ViewHolder(binding.root) {
+    inner class StockViewHolder(private val binding: ItemStockBinding) : RecyclerView.ViewHolder(binding.root) {
 
         private val context = binding.root.context
+
+        init {
+            binding.root.setOnClickListener {
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) onItemClick(getItem(position))
+            }
+        }
 
         fun bind(item: StockItem) {
             binding.nameText.text = item.name

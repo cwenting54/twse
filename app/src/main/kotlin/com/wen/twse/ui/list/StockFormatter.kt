@@ -36,4 +36,11 @@ object StockFormatter {
             value >= TEN_THOUSAND -> "%,.0f 萬".format(Locale.US, value / TEN_THOUSAND)
             else -> "%,d".format(Locale.US, value)
         }
+
+
+    fun count(value: Long?): String = value?.let { "%,d".format(Locale.US, it) } ?: PLACEHOLDER
+
+    fun ratio(value: BigDecimal?): String = value?.let { "%.2f".format(Locale.US, it) } ?: PLACEHOLDER
+
+    fun percent(value: BigDecimal?): String = value?.let { "%.2f%%".format(Locale.US, it) } ?: PLACEHOLDER
 }

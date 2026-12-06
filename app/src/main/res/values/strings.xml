@@ -28,6 +28,35 @@
     <string name="sort_direction_descending">目前由高到低，點擊改為由低到高</string>
     <string name="sort_direction_ascending">目前由低到高，點擊改為由高到低</string>
 
+    <!-- 股票詳情 detail -->
+    <string name="detail_title">個股詳情</string>
+    <string name="detail_back">返回</string>
+    <string name="detail_price_range">當日價格區間</string>
+    <string name="detail_range_open">開 %1$s</string>
+    <string name="detail_range_close">收 %1$s</string>
+    <string name="detail_range_low">最低 %1$s</string>
+    <string name="detail_range_high">最高 %1$s</string>
+    <string name="detail_range_average">▲ 月均價 %1$s</string>
+    <string name="detail_above_average">收盤價高於月均價 %1$s</string>
+    <string name="detail_below_average">收盤價低於月均價 %1$s</string>
+    <string name="detail_equal_average">收盤價與月均價持平</string>
+    <string name="detail_amplitude">今日振幅 %1$s</string>
+    <string name="detail_trade_info">交易資訊</string>
+    <string name="detail_opening_price">開盤價</string>
+    <string name="detail_closing_price">收盤價</string>
+    <string name="detail_highest_price">最高價</string>
+    <string name="detail_lowest_price">最低價</string>
+    <string name="detail_trade_volume">成交股數</string>
+    <string name="detail_transaction">成交筆數</string>
+    <string name="detail_trade_value">成交金額</string>
+    <string name="detail_monthly_average">月平均價</string>
+    <string name="detail_valuation">估值指標</string>
+    <string name="detail_pe_ratio">本益比</string>
+    <string name="detail_dividend_yield">殖利率</string>
+    <string name="detail_pb_ratio">股價淨值比</string>
+    <string name="detail_not_found_title">找不到 %1$s 的資料</string>
+    <string name="detail_not_found_message">這檔股票可能已不在最新的資料中</string>
+
     <!-- 錯誤狀態 -->
     <string name="error_network_title">無法取得行情資料</string>
     <string name="error_network_message">請確認網路連線後再試一次</string>

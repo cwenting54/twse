@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/stockListFragment">
+
+    <fragment
+        android:id="@+id/stockListFragment"
+        android:name="com.wen.twse.ui.list.StockListFragment"
+        android:label="@string/stock_list_title">
+
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/stockDetailFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/stockDetailFragment"
+        android:name="com.wen.twse.ui.detail.StockDetailFragment"
+        android:label="@string/detail_title">
+
+        <argument
+            android:name="code"
+            app:argType="string" />
+    </fragment>
+</navigation>

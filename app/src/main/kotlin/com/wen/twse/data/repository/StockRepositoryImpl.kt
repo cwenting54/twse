@@ -12,6 +12,9 @@ class StockRepositoryImpl @Inject constructor(
     private val api: TwseApi
 ) : StockRepository {
 
+    @Volatile
+    private var cachedSnapshot: MarketSnapshot? = null
+
     override suspend fun getMarketSnapshot(): MarketSnapshot = coroutineScope {
         val days = async { api.getStockDays() }
         val averages = async { api.getStockDayAverages() }
@@ -21,6 +24,11 @@ class StockRepositoryImpl @Inject constructor(
         MarketSnapshot(
             tradeDate = dayList.firstOrNull()?.date.rocToTradeDate(),
             stocks = mergeStocks(dayList, averages.await(), valuations.await()),
-        )
+        ).also {
+            cachedSnapshot = it
+        }
     }
+
+    override suspend fun getCachedMarketSnapshot(): MarketSnapshot =
+        cachedSnapshot ?: getMarketSnapshot()
 }

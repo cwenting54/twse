@@ -5,6 +5,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
+import androidx.core.os.bundleOf
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -14,6 +15,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.google.android.material.snackbar.Snackbar
@@ -21,6 +23,7 @@ import com.wen.twse.R
 import com.wen.twse.data.error.DataError
 import com.wen.twse.databinding.FragmentStockListBinding
 import com.wen.twse.ui.common.toErrorContent
+import com.wen.twse.ui.detail.StockDetailViewModel
 import com.wen.twse.ui.list.sort.SortBottomSheet
 import com.wen.twse.ui.list.sort.SortOption
 import dagger.hilt.android.AndroidEntryPoint
@@ -34,14 +37,22 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
     private var _binding: FragmentStockListBinding? = null
     private val binding get() = _binding!!
 
-    private val adapter = StockAdapter()
+    private val adapter = StockAdapter(::openDetail)
 
     /** 搜尋文字改變後，列表更新完成時捲回最上方。 */
     private var scrollToTopOnUpdate = false
     private var lastSort: SortOption? = null
 
+    /** 進詳情頁再返回時，記住搜尋列是否開啟 */
+    private var isSearchOpen = false
+
     private val closeSearchOnBack = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = closeSearch()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        isSearchOpen = savedInstanceState?.getBoolean(KEY_SEARCH_OPEN) == true
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -55,7 +66,7 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
         binding.swipeRefresh.setOnRefreshListener { viewModel.refresh() }
         binding.retryButton.setOnClickListener { viewModel.refresh() }
 
-        if (savedInstanceState?.getBoolean(KEY_SEARCH_OPEN) == true) {
+        if (isSearchOpen) {
             showSearchBar(true)
         }
 
@@ -68,7 +79,7 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        _binding?.let { outState.putBoolean(KEY_SEARCH_OPEN, it.searchBar.isVisible) }
+        outState.putBoolean(KEY_SEARCH_OPEN, isSearchOpen)
     }
 
     override fun onDestroyView() {
@@ -126,7 +137,16 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
         showSearchBar(false)
     }
 
+    private fun openDetail(item: StockItem) {
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.stockListFragment) return
+        hideKeyboard()
+        navController.navigate(R.id.action_list_to_detail, bundleOf(StockDetailViewModel.ARG_CODE to item.code))
+    }
+
+
     private fun showSearchBar(show: Boolean) {
+        isSearchOpen = show
         binding.toolbar.isVisible = !show
         binding.searchBar.isVisible = show
         closeSearchOnBack.isEnabled = show
