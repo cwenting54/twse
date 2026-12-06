@@ -1,6 +1,7 @@
 package com.wen.twse.ui.list
 
 import com.wen.twse.data.error.DataError
+import com.wen.twse.ui.list.sort.SortOption
 
 sealed interface StockListUiState {
 
@@ -19,6 +20,7 @@ sealed interface StockListUiState {
     data class Content(
         val tradeDate: String?,
         val items: List<StockItem>,
+        val sort: SortOption,
         val isRefreshing: Boolean = false,
         val refreshError: DataError? = null,
     ) : StockListUiState

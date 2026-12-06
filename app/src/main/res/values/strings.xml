@@ -5,7 +5,6 @@
     <string name="stock_list_title">台股行情</string>
     <string name="stock_trade_date">資料日期 %1$s</string>
     <string name="stock_count">共 %1$,d 檔</string>
-    <string name="stock_sort_trade_value_desc">依成交金額 ↓</string>
     <string name="stock_trade_value">成交金額 %1$s</string>
 
     <!-- 搜尋 -->
@@ -15,6 +14,19 @@
     <string name="search_clear">清除搜尋文字</string>
     <string name="search_no_result_title">找不到「%1$s」</string>
     <string name="search_no_result_message">可用股票代號或名稱搜尋，例如 2330、台積電</string>
+
+    <!-- 排序 -->
+    <string name="sort_title">排序方式</string>
+    <string name="sort_field_trade_value">成交金額</string>
+    <string name="sort_field_trade_volume">成交量</string>
+    <string name="sort_field_change_percent">漲跌幅</string>
+    <string name="sort_field_closing_price">收盤價</string>
+    <string name="sort_field_dividend_yield">殖利率</string>
+    <string name="sort_field_pe_ratio">本益比</string>
+    <string name="sort_field_code">股票代號</string>
+    <string name="sort_field_description">排序欄位：%1$s，點擊更換</string>
+    <string name="sort_direction_descending">目前由高到低，點擊改為由低到高</string>
+    <string name="sort_direction_ascending">目前由低到高，點擊改為由高到低</string>
 
     <!-- 錯誤狀態 -->
     <string name="error_network_title">無法取得行情資料</string>

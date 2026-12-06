@@ -21,6 +21,8 @@ import com.wen.twse.R
 import com.wen.twse.data.error.DataError
 import com.wen.twse.databinding.FragmentStockListBinding
 import com.wen.twse.ui.common.toErrorContent
+import com.wen.twse.ui.list.sort.SortBottomSheet
+import com.wen.twse.ui.list.sort.SortOption
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -36,6 +38,7 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
 
     /** 搜尋文字改變後，列表更新完成時捲回最上方。 */
     private var scrollToTopOnUpdate = false
+    private var lastSort: SortOption? = null
 
     private val closeSearchOnBack = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = closeSearch()
@@ -47,6 +50,8 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
 
         setupList()
         setupSearch()
+        binding.sortFieldButton.setOnClickListener { showSortSheet() }
+        binding.sortDirectionButton.setOnClickListener { viewModel.onSortDirectionToggle() }
         binding.swipeRefresh.setOnRefreshListener { viewModel.refresh() }
         binding.retryButton.setOnClickListener { viewModel.refresh() }
 
@@ -133,8 +138,20 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
             .hide(WindowInsetsCompat.Type.ime())
     }
 
+    private fun showSortSheet() {
+        if (childFragmentManager.findFragmentByTag(SortBottomSheet.TAG) == null) {
+            SortBottomSheet().show(childFragmentManager, SortBottomSheet.TAG)
+        }
+    }
+
     private fun render(state: StockListUiState) {
         val content = state as? StockListUiState.Content
+        val sortChanged = content != null && lastSort != null && content.sort != lastSort
+        if (content != null) lastSort = content.sort
+        if (sortChanged) {
+            adapter.submitList(null)
+            scrollToTopOnUpdate = true
+        }
         adapter.submitList(content?.items.orEmpty()) {
             if (scrollToTopOnUpdate) {
                 scrollToTopOnUpdate = false
@@ -155,9 +172,19 @@ class StockListFragment : Fragment(R.layout.fragment_stock_list) {
             is StockListUiState.NoResult -> showNoResult(state.query)
             is StockListUiState.Content -> {
                 binding.countText.text = getString(R.string.stock_count, state.items.size)
+                renderSort(state.sort)
                 state.refreshError?.let(::showRefreshError)
             }
         }
+    }
+
+    private fun renderSort(sort: SortOption) {
+        val fieldLabel = getString(sort.field.label)
+        binding.sortFieldButton.text = fieldLabel
+        binding.sortFieldButton.contentDescription = getString(R.string.sort_field_description, fieldLabel)
+        binding.sortDirectionButton.rotation = if (sort.descending) 0f else 180f
+        binding.sortDirectionButton.contentDescription =
+            getString(if (sort.descending) R.string.sort_direction_descending else R.string.sort_direction_ascending)
     }
 
     private fun showError(error: DataError) {
