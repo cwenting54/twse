@@ -17,7 +17,7 @@ android {
     versionCode = 1
     versionName = "1.0"
 
-    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    testInstrumentationRunner = "com.wen.twse.testing.HiltTestRunner"
     buildConfigField("String", "BASE_URL", "\"https://openapi.twse.com.tw/v1/\"")
   }
 
