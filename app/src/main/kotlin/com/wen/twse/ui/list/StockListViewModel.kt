@@ -52,7 +52,7 @@ class StockListViewModel @Inject constructor(private val repository: StockReposi
                     val snapshot = repository.getMarketSnapshot()
                     LoadState.Loaded(
                         tradeDate = snapshot.tradeDate,
-                        rows = snapshot.stocks.map { StockRow(it, it.toStockItem()) },
+                        rows = snapshot.stocks.map { StockRow(it, it.toStockItems()) },
                     )
                 } catch (e: CancellationException) {
                     throw e
@@ -91,9 +91,11 @@ class StockListViewModel @Inject constructor(private val repository: StockReposi
                     StockListUiState.NoResult(query)
                 } else {
                     val comparator = sort.comparator()
+                    val metric = sort.field.metric
                     StockListUiState.Content(
                         tradeDate = load.tradeDate,
-                        items = matched.sortedWith(compareBy(comparator) { it.stock }).map { it.item },
+                        items = matched.sortedWith(compareBy(comparator) { it.stock })
+                            .map { it.items.getValue(metric) },
                         sort = sort,
                         isRefreshing = load.isRefreshing,
                         refreshError = load.refreshError,
@@ -102,7 +104,7 @@ class StockListViewModel @Inject constructor(private val repository: StockReposi
             }
         }
 
-    private data class StockRow(val stock: Stock, val item: StockItem)
+    private data class StockRow(val stock: Stock, val items: Map<StockMetric, StockItem>)
 
     private sealed interface LoadState {
         data object Loading : LoadState

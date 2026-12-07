@@ -9,6 +9,7 @@ object StockFormatter {
     private const val PLACEHOLDER = "--"
     private const val TEN_THOUSAND = 10_000.0
     private const val HUNDRED_MILLION = 100_000_000.0
+    private const val SHARES_PER_LOT = 1_000.0
     private val HUNDRED = BigDecimal(100)
 
     fun price(value: BigDecimal?): String = value?.let { "%,.2f".format(Locale.US, it) } ?: PLACEHOLDER
@@ -43,4 +44,7 @@ object StockFormatter {
     fun ratio(value: BigDecimal?): String = value?.let { "%.2f".format(Locale.US, it) } ?: PLACEHOLDER
 
     fun percent(value: BigDecimal?): String = value?.let { "%.2f%%".format(Locale.US, it) } ?: PLACEHOLDER
+
+    /** 成交股數換算成張 */
+    fun lots(shares: Long?): String = shares?.let { "%,.0f 張".format(Locale.US, it / SHARES_PER_LOT) } ?: PLACEHOLDER
 }

@@ -36,7 +36,8 @@ class StockAdapter(
         fun bind(item: StockItem) {
             binding.nameText.text = item.name
             binding.codeText.text = item.code
-            binding.tradeValueText.text = context.getString(R.string.stock_trade_value, item.tradeValue)
+            binding.metricText.text =
+                context.getString(R.string.stock_metric, context.getString(item.metric.label), item.metricValue)
             binding.closingPriceText.text = item.closingPrice
             binding.changeText.text = item.change
             bindChangeChip(item.changeTrend)
