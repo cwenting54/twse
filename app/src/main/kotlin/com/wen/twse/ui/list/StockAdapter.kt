@@ -26,6 +26,8 @@ class StockAdapter(
 
         private val context = binding.root.context
 
+        private val defaultPriceColor = binding.closingPriceText.textColors
+
         init {
             binding.root.setOnClickListener {
                 val position = bindingAdapterPosition
@@ -39,9 +41,18 @@ class StockAdapter(
             binding.metricText.text =
                 context.getString(R.string.stock_metric, context.getString(item.metric.label), item.metricValue)
             binding.closingPriceText.text = item.closingPrice
+            binding.closingPriceText.setTextColor(priceColor(item.closingTrend))
             binding.changeText.text = item.change
             bindChangeChip(item.changeTrend)
         }
+
+        private fun priceColor(trend: PriceTrend): ColorStateList =
+            when (trend) {
+                PriceTrend.UP -> context.getColorStateList(R.color.stock_on_up_container)
+                PriceTrend.DOWN -> context.getColorStateList(R.color.stock_on_down_container)
+                PriceTrend.FLAT,
+                PriceTrend.NONE -> defaultPriceColor
+            }
 
         private fun bindChangeChip(trend: PriceTrend) {
             val (container, content) =

@@ -7,6 +7,7 @@ fun stock(
     name: String = "股票$code",
     closingPrice: String? = null,
     change: String? = null,
+    monthlyAveragePrice: String? = null,
     tradeValue: Long? = null,
 ) = Stock(
     code = code,
@@ -16,7 +17,7 @@ fun stock(
     lowestPrice = null,
     closingPrice = closingPrice?.toBigDecimal(),
     change = change?.toBigDecimal(),
-    monthlyAveragePrice = null,
+    monthlyAveragePrice = monthlyAveragePrice?.toBigDecimal(),
     tradeVolume = null,
     tradeValue = tradeValue,
     transaction = null,
